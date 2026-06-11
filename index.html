@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Une petite proposition 💌</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#f2a7b8;--deep:#c2185b;--blush:#fce4ec;--petal:#fff0f5;
+  --text:#3d1a24;--muted:#9e6675;--white:#ffffff;
+}
+body{background:var(--petal);font-family:'Nunito',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+.bg-hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-hearts span{position:absolute;animation:drift linear infinite;}
+@keyframes drift{
+  0%{transform:translateY(-40px) rotate(0deg);opacity:0;}
+  10%{opacity:0.15;}90%{opacity:0.10;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.page.hidden{display:none;}
+
+/* PAGE 1 */
+.bear{font-size:5rem;animation:bounce 2s ease-in-out infinite;margin-bottom:1rem;display:block;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.ask-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.25;margin-bottom:0.5rem;color:var(--deep);}
+.ask-sub{font-size:1rem;color:var(--muted);margin-bottom:2.5rem;}
+.btns{display:flex;gap:1.5rem;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;min-height:60px;}
+#btn-yes{background:linear-gradient(135deg,var(--deep),#e91e8c);color:#fff;border:none;border-radius:50px;padding:0.9rem 2.2rem;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 24px rgba(194,24,91,0.35);transition:transform 0.15s,box-shadow 0.15s,font-size 0.3s,padding 0.3s;}
+#btn-yes:hover{transform:scale(1.06);box-shadow:0 10px 32px rgba(194,24,91,0.45);}
+#btn-no{background:#fff;color:var(--muted);border:2px solid #e8c0cc;border-radius:50px;padding:0.7rem 1.8rem;font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:400;cursor:pointer;transition:transform 0.1s;position:absolute;}
+.no-msg{margin-top:1.5rem;font-size:0.9rem;color:var(--muted);min-height:1.4rem;font-style:italic;}
+
+/* PAGE 2 */
+.confetti-wrap{font-size:3rem;animation:pop 0.6s cubic-bezier(0.175,0.885,0.32,1.6) both;margin-bottom:0.5rem;}
+@keyframes pop{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.details-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--deep);line-height:1.25;margin-bottom:0.4rem;}
+.details-sub{font-size:0.95rem;color:var(--muted);margin-bottom:2rem;}
+.card{background:var(--white);border-radius:24px;padding:2rem;max-width:480px;width:100%;box-shadow:0 8px 40px rgba(194,24,91,0.1);text-align:left;}
+.date-badge{background:var(--blush);border-radius:12px;padding:0.9rem 1.2rem;display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;}
+.date-badge .icon{font-size:1.6rem;}
+.date-badge .info{display:flex;flex-direction:column;}
+.date-badge .info strong{font-size:1rem;color:var(--deep);}
+.date-badge .info span{font-size:0.82rem;color:var(--muted);margin-top:2px;}
+.section-label{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--rose);font-weight:600;margin:1.4rem 0 0.6rem;}
+.activities{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.activity-chip{background:var(--petal);border:1.5px solid var(--rose);border-radius:50px;padding:0.4rem 1rem;font-size:0.88rem;color:var(--deep);display:flex;align-items:center;gap:0.4rem;}
+.time-slots{display:flex;flex-direction:column;gap:0.5rem;}
+.time-slot{background:var(--petal);border-radius:10px;padding:0.65rem 1rem;display:flex;align-items:center;gap:0.7rem;font-size:0.9rem;color:var(--text);}
+.time-slot .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);flex-shrink:0;}
+.note{margin-top:1.2rem;background:linear-gradient(135deg,#fff0f5,#fce4ec);border-left:3px solid var(--rose);border-radius:0 10px 10px 0;padding:0.8rem 1rem;font-size:0.88rem;color:var(--muted);font-style:italic;}
+.btn-confirm-date{margin-top:1.8rem;width:100%;background:linear-gradient(135deg,var(--deep),#e91e8c);color:#fff;border:none;border-radius:50px;padding:1rem;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(194,24,91,0.3);transition:transform 0.15s;}
+.btn-confirm-date:hover{transform:scale(1.02);}
+.btn-confirm-date:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+/* PAGE 3 */
+.celebrate{font-size:4rem;margin-bottom:0.8rem;display:block;}
+.cel-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--deep);margin-bottom:0.4rem;}
+.cel-sub{font-size:1rem;color:var(--muted);max-width:360px;line-height:1.6;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:0.75rem 1.5rem;border-radius:50px;font-size:0.85rem;opacity:0;transition:all 0.3s;z-index:999;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:480px){.card{padding:1.5rem;}}
+</style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bg-hearts"></div>
+<div class="toast" id="toast"></div>
+
+<!-- PAGE 1 — LA QUESTION -->
+<div class="page" id="page-ask">
+  <span class="bear">🐻</span>
+  <h1 class="ask-title">Tu veux bien<br>sortir avec moi ? 🌹</h1>
+  <p class="ask-sub">J'ai préparé quelque chose de spécial pour toi…</p>
+  <div class="btns" id="btns-wrap">
+    <button id="btn-yes" onclick="sayYes()">Oui, avec plaisir 💕</button>
+    <button id="btn-no" onmouseenter="runAway()" ontouchstart="runAway()">Non merci</button>
+  </div>
+  <p class="no-msg" id="no-msg"></p>
+</div>
+
+<!-- PAGE 2 — PROGRAMME -->
+<div class="page hidden" id="page-details">
+  <div class="confetti-wrap">🎉</div>
+  <h2 class="details-title">Yes ! Voilà le programme<br>de notre date 💖</h2>
+  <p class="details-sub">Réserve cette journée rien que pour nous.</p>
+  <div class="card">
+    <div class="date-badge">
+      <span class="icon">📅</span>
+      <div class="info">
+        <strong>Samedi 21 juin 2026</strong>
+        <span>Une journée complète</span>
+      </div>
+    </div>
+    <div class="section-label">Au programme</div>
+    <div class="activities">
+      <div class="activity-chip">☕ Brunch ensemble</div>
+      <div class="activity-chip">🎬 Cinéma</div>
+      <div class="activity-chip">🌿 Balade au parc</div>
+      <div class="activity-chip">🍕 Dîner cosy</div>
+      <div class="activity-chip">🌙 Coucher de soleil</div>
+    </div>
+    <div class="section-label">Les horaires</div>
+    <div class="time-slots">
+      <div class="time-slot"><div class="dot"></div><span>11h00 — Brunch & café</span></div>
+      <div class="time-slot"><div class="dot"></div><span>14h00 — Séance de cinéma</span></div>
+      <div class="time-slot"><div class="dot"></div><span>16h30 — Balade & glace</span></div>
+      <div class="time-slot"><div class="dot"></div><span>19h30 — Dîner aux chandelles</span></div>
+      <div class="time-slot"><div class="dot"></div><span>21h30 — Coucher de soleil 🌅</span></div>
+    </div>
+    <div class="note">💌 Je m'occupe de tout — tu n'as qu'à être là, et sourire.</div>
+    <button class="btn-confirm-date" id="btn-confirm-date" onclick="showConfirmed()">Je confirme ma présence 🎀</button>
+  </div>
+</div>
+
+<!-- PAGE 3 — CONFIRMÉ -->
+<div class="page hidden" id="page-confirmed">
+  <span class="celebrate">🥰</span>
+  <h2 class="cel-title">On va passer<br>une super journée !</h2>
+  <p class="cel-sub" style="margin-top:0.6rem">
+    Rendez-vous le <strong>21 juin</strong> à <strong>11h00</strong>.<br>
+    J'ai trop hâte 💖
+  </p>
+</div>
+
+<script>
+  // ── EmailJS config ─────────────────────────────────────
+  // Tu dois remplacer ces 3 valeurs par les tiennes sur emailjs.com
+  const EMAILJS_PUBLIC_KEY  = 'VOTRE_PUBLIC_KEY';   // ← à remplacer
+  const EMAILJS_SERVICE_ID  = 'VOTRE_SERVICE_ID';   // ← à remplacer
+  const EMAILJS_TEMPLATE_ID = 'VOTRE_TEMPLATE_ID';  // ← à remplacer
+  const DEST_EMAIL          = 'alaouiazddin93@gmail.com';
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  // ── Floating hearts ────────────────────────────────────
+  const emojis = ['🌸','💕','✨','🌹','💗','🫧','🌷','💫'];
+  const bg = document.getElementById('bg-hearts');
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');
+    s.textContent=emojis[i%emojis.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.fontSize=(0.8+Math.random()*1.4)+'rem';
+    s.style.animationDuration=(8+Math.random()*14)+'s';
+    s.style.animationDelay=-(Math.random()*20)+'s';
+    s.style.opacity=0.08+Math.random()*0.1;
+    bg.appendChild(s);
+  }
+
+  // ── No button ──────────────────────────────────────────
+  let noCount=0, yesFontSize=1.1;
+  const noMsgs=["Réessaie encore 😏","Ce bouton glisse…","Tu peux pas l'attraper !","Allez, un petit oui ? 🥺","Il fuit exprès…","Tu sais que tu veux dire oui 😄","Le Non n'existe pas ici ✨","Encore raté ! 😂"];
+
+  function runAway(){
+    noCount++;
+    yesFontSize=Math.min(yesFontSize+0.18,2.6);
+    const btnYes=document.getElementById('btn-yes');
+    btnYes.style.fontSize=yesFontSize+'rem';
+    btnYes.style.padding=(0.9+noCount*0.08)+'rem '+(2.2+noCount*0.15)+'rem';
+    const btnNo=document.getElementById('btn-no');
+    const bw=btnNo.offsetWidth||120, bh=btnNo.offsetHeight||44, margin=20;
+    const x=margin+Math.random()*(window.innerWidth-bw-margin*2);
+    const y=margin+Math.random()*(window.innerHeight-bh-margin*2);
+    btnNo.style.position='fixed';
+    btnNo.style.left=x+'px';
+    btnNo.style.top=y+'px';
+    btnNo.style.zIndex=99;
+    btnNo.style.fontSize=Math.max(0.95-noCount*0.06,0.5)+'rem';
+    btnNo.style.opacity=Math.max(1-noCount*0.08,0.2);
+    document.getElementById('no-msg').textContent=noMsgs[Math.min(noCount-1,noMsgs.length-1)];
+  }
+
+  function sayYes(){
+    document.getElementById('page-ask').classList.add('hidden');
+    document.getElementById('page-details').classList.remove('hidden');
+  }
+
+  // ── Confirm & send email ───────────────────────────────
+  async function showConfirmed(){
+    const btn = document.getElementById('btn-confirm-date');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours… 💌';
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email:  DEST_EMAIL,
+        to_name:   'Azzedine',
+        message:   '�� Elle a dit OUI ! Le rendez-vous du samedi 21 juin est confirmé. Elle sera là à 11h00 pour le brunch. 💖',
+        date:      'Samedi 21 juin 2026',
+        programme: 'Brunch 11h • Cinéma 14h • Balade 16h30 • Dîner 19h30 • Coucher de soleil 21h30',
+      });
+      showToast('✅ Email envoyé à ' + DEST_EMAIL);
+    } catch(err) {
+      // Fallback si EmailJS pas configuré : ouvre mailto
+      console.warn('EmailJS non configuré, fallback mailto', err);
+      window.location.href =
+        'mailto:' + DEST_EMAIL
+        + '?subject=' + encodeURIComponent('💕 Elle a dit OUI !')
+        + '&body=' + encodeURIComponent(
+            'Bonne nouvelle !\n\nElle a confirmé sa présence pour le rendez-vous.\n\n'
+          + '📅 Samedi 21 juin 2026\n'
+          + '🕐 Rendez-vous à 11h00\n\n'
+          + 'Programme :\n'
+          + '• 11h00 — Brunch & café\n'
+          + '• 14h00 — Cinéma\n'
+          + '• 16h30 — Balade & glace\n'
+          + '• 19h30 — Dîner aux chandelles\n'
+          + '• 21h30 — Coucher de soleil 🌅\n\n'
+          + 'J\'ai trop hâte ! 💖'
+        );
+    }
+
+    document.getElementById('page-details').classList.add('hidden');
+    document.getElementById('page-confirmed').classList.remove('hidden');
+    launchConfetti();
+  }
+
+  // ── Toast ──────────────────────────────────────────────
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3500);
+  }
+
+  // ── Confetti ───────────────────────────────────────────
+  function launchConfetti(){
+    const colors=['#f2a7b8','#c2185b','#f9a825','#ffffff','#fce4ec','#e91e8c'];
+    for(let i=0;i<60;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;z-index:999;pointer-events:none;border-radius:2px;
+        width:${6+Math.random()*6}px;height:${10+Math.random()*6}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${Math.random()*100}vw;top:-20px;
+        opacity:${0.7+Math.random()*0.3};
+        animation:fall ${1.5+Math.random()*2}s ${Math.random()*0.8}s ease-in forwards;
+        transform:rotate(${Math.random()*360}deg);`;
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(),4000);
+    }
+  }
+  const st=document.createElement('style');
+  st.textContent=`@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:0;}}`;
+  document.head.appendChild(st);
+</script>
+</body>
+</html>
